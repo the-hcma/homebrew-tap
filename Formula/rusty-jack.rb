@@ -1,8 +1,8 @@
 class RustyJack < Formula
   desc "Route HDMI audio for volume keys and wake ScalarWebAPI-compatible speakers"
   homepage "https://github.com/the-hcma/rusty-jack"
-  url "https://github.com/the-hcma/rusty-jack/archive/refs/tags/rusty-jack-v0.14.0.tar.gz"
-  sha256 "92c89a7a936ad170183b3945e0b59b609ba28a13e78537d477aefc47b43cedf0"
+  url "https://github.com/the-hcma/rusty-jack/archive/refs/tags/rusty-jack-v0.15.0.tar.gz"
+  sha256 "73c9e1aa524bc77e849c247194368d3b5b0b1d8cc9d76b41418304d14667f474"
   license "MIT"
   head "https://github.com/the-hcma/rusty-jack.git", branch: "main"
 
@@ -11,7 +11,7 @@ class RustyJack < Formula
 
   def install
     ENV["MACOSX_DEPLOYMENT_TARGET"] = "12.0"
-    ENV["RUSTY_JACK_GIT_COMMIT"] = "64d5daf"
+    ENV["RUSTY_JACK_GIT_COMMIT"] = "e655c7a"
     system "cargo", "install", *std_cargo_args
     generate_completions_from_executable(bin/"rusty-jack", "completions")
     system "make", "driver-bundle"
